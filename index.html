@@ -255,7 +255,7 @@
 
 
 
-/* Apxor client logo carousel: reliable canvas crops and contained motion */
+/* Apxor client logos: empty panel until the case study enters view, then a 5x2 pop-in grid */
 #work .customer-growth-case .case-gallery{
   display:block;
   width:100%;
@@ -265,70 +265,36 @@
 }
 #work .customer-growth-case .client-brand-panel{
   box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   width:100%;
-  max-width:100%;
   min-width:0;
-  position:relative;
+  min-height:218px;
+  padding:22px 18px;
   overflow:hidden;
   border-radius:18px;
-  background:#372064;
-  padding:20px 14px 18px;
-  color:#fff;
   border:1px solid rgba(255,255,255,.10);
+  background:#372064;
   box-shadow:0 12px 30px rgba(16,8,35,.22);
-  text-align:center;
   contain:paint;
 }
-#work .customer-growth-case .client-brand-heading h4{
-  margin:0;
-  color:#fff;
-  font-size:16px;
-  line-height:1.35;
-  font-weight:650;
-  letter-spacing:-.02em;
-}
-#work .customer-growth-case .client-brand-heading p{
-  margin:5px auto 0;
-  max-width:340px;
-  color:rgba(255,255,255,.78);
-  font-size:11px;
-  line-height:1.5;
-}
-#work .customer-growth-case .client-logo-window{
-  display:block;
-  box-sizing:border-box;
+#work .customer-growth-case .client-logo-grid{
+  display:grid;
   width:100%;
-  max-width:100%;
-  min-width:0;
-  overflow:hidden;
-  clip-path:inset(0 round 10px);
-  margin:14px auto 0;
-  padding:9px 0;
-  position:relative;
-  contain:paint;
-}
-#work .customer-growth-case .client-logo-track{
-  display:flex;
-  width:max-content;
-  max-width:none;
+  max-width:410px;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(2,1fr);
   align-items:center;
-  transform:translate3d(0,0,0);
-  will-change:transform;
-}
-#work .customer-growth-case .client-logo-set{
-  display:flex;
-  flex:0 0 auto;
-  align-items:center;
-  gap:18px;
-  padding-right:18px;
+  justify-items:center;
+  column-gap:clamp(6px,1.2vw,14px);
+  row-gap:14px;
 }
 #work .customer-growth-case .client-logo-badge{
   display:block;
-  position:relative;
-  flex:0 0 76px;
-  width:76px;
-  height:76px;
-  min-width:76px;
+  width:clamp(42px,5.2vw,62px);
+  max-width:100%;
+  aspect-ratio:1;
   box-sizing:border-box;
   overflow:hidden;
   border-radius:50%;
@@ -336,7 +302,7 @@
   background:#fff;
   box-shadow:0 5px 14px rgba(9,4,20,.24);
   opacity:0;
-  transform:translateY(18px) scale(.88);
+  transform:translateY(16px) scale(.58);
 }
 #work .customer-growth-case .client-logo-canvas{
   display:block;
@@ -344,41 +310,20 @@
   height:100%;
   border-radius:50%;
 }
-#work .customer-growth-case .client-brand-panel.is-visible .client-logo-track{
-  animation:apxorLogoMarquee 30s linear infinite;
+#work .customer-growth-case.is-visible .client-logo-badge{
+  animation:apxorClientLogoPop .68s cubic-bezier(.18,.82,.24,1.18) var(--badge-delay) both;
 }
-#work .customer-growth-case .client-brand-panel.is-visible .client-logo-badge{
-  animation:apxorBadgeEnter .68s cubic-bezier(.2,.8,.2,1) var(--badge-delay) both;
-}
-#work .customer-growth-case .client-brand-panel.is-visible .client-logo-canvas{
-  animation:apxorBadgeFloat 3.8s ease-in-out 1s infinite;
-}
-#work .customer-growth-case .client-brand-panel:hover .client-logo-track{
-  animation-play-state:paused;
-}
-@keyframes apxorLogoMarquee{
-  from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(-50%,0,0)}
-}
-@keyframes apxorBadgeEnter{
-  0%{opacity:0;transform:translateY(18px) scale(.88)}
-  72%{opacity:1;transform:translateY(-3px) scale(1.04)}
+@keyframes apxorClientLogoPop{
+  0%{opacity:0;transform:translateY(16px) scale(.58)}
+  72%{opacity:1;transform:translateY(-3px) scale(1.09)}
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
-@keyframes apxorBadgeFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-3px)}
-}
 @media(prefers-reduced-motion:reduce){
-  #work .customer-growth-case .client-logo-window{overflow-x:auto}
-  #work .customer-growth-case .client-logo-track{animation:none!important}
-  #work .customer-growth-case .client-logo-set[aria-hidden="true"]{display:none}
-  #work .customer-growth-case .client-logo-badge{
+  #work .customer-growth-case.is-visible .client-logo-badge{
+    animation:none!important;
     opacity:1!important;
     transform:none!important;
-    animation:none!important;
   }
-  #work .customer-growth-case .client-logo-canvas{animation:none!important}
 }
 @media(max-width:780px){
   #work .customer-growth-case .case-gallery{display:none!important}
@@ -410,13 +355,18 @@
 <article class="box case"><div class="tag">01 / Apxor · Product execution</div><h3>Fab Nudging</h3><p>Building a configurable in-app engagement layer that gives customers more control over contextual user experiences.</p><ul><li>Functional requirements and interaction logic</li><li>Visibility rules, actions and edge cases</li><li>Engineering collaboration and QA validation</li></ul><div class="case-gallery"><div class="image-slot"><img alt="Fab Nudging product dashboard" decoding="async" loading="lazy" src="fab-nudging.png"/></div></div><div class="bottom">Reached production · Product screenshots</div></article>
 <article class="box case"><div class="tag">02 / Klaritics · Product discovery</div><h3>Behavioural Cohorts</h3><p>Designing flexible user segmentation through event conditions, properties, logical operators and timeframes.</p><ul><li>AND / OR / AND_THEN cohort logic</li><li>Dynamic, static and CSV cohorts</li><li>Requirements and production collaboration</li></ul><div class="case-gallery"><div class="image-slot"><img alt="Klaritics behavioural cohort builder" decoding="async" loading="lazy" src="behavioural-cohorts.png"/></div></div><div class="bottom">Reached production · Product screenshots</div></article>
 <article class="box case"><div class="tag">03 / Deepta AI · Product operations</div><h3>AMS - Education Application Platform</h3><p>Operationalising university-specific application workflows across partners, counsellors and students.</p><ul><li>Dynamic form and fee workflow configuration</li><li>SQL analysis across two databases</li><li>Partner enablement and operational coordination</li></ul><div class="case-gallery"><div class="image-slot"><img alt="AMS student application form and dashboard" decoding="async" loading="lazy" src="ams-application-form.png"/></div></div><div class="bottom">4 universities · 50,000+ application forms</div></article>
-<article class="box case"><div class="tag">04 / Klaritics · Product management</div><h3>Funnels</h3><p>Building a flexible funnel analysis experience that helps product and growth teams understand conversion, identify drop-offs and compare user journeys.</p><ul><li>Multi-step event sequences, filters and breakdowns</li><li>Conversion, drop-off and time-to-convert metrics</li><li>Product requirements, edge cases and engineering collaboration</li></ul><div class="case-gallery"><div class="image-slot"><img alt="Klaritics funnel analytics builder and conversion results" decoding="async" loading="lazy" src="klaritics-funnels.png"/></div></div><div class="bottom">Reached production · Funnel analysis</div></article><article class="box case customer-growth-case"><div class="customer-growth-copy"><div class="tag">05 / Apxor · Customer growth</div><h3>Customer Reactivation &amp; Expansion</h3><p>Re-engaging dormant accounts by understanding adoption barriers, revisiting business goals and identifying relevant use cases.</p><ul><li>Stakeholder outreach and discovery</li><li>Product walkthroughs and use-case mapping</li><li>Renewal and expansion support</li></ul><div class="bottom">3 accounts reactivated · ₹2 Cr+ at-risk revenue helped protect</div></div><div class="case-gallery"><div class="client-brand-panel">
-  <div class="client-brand-heading"><h4>Client brands</h4><p>Selected client logos from my Apxor experience.</p></div>
-  <div class="client-logo-window" aria-label="Animated selection of Apxor client brands">
-    <div class="client-logo-track">
-      <div class="client-logo-set"><span class="client-logo-badge" role="img" aria-label="Apxor client logo 1" style="--badge-delay:0ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 2" style="--badge-delay:85ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 3" style="--badge-delay:170ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 4" style="--badge-delay:255ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 5" style="--badge-delay:340ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 6" style="--badge-delay:425ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 7" style="--badge-delay:510ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 8" style="--badge-delay:595ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 9" style="--badge-delay:680ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 10" style="--badge-delay:765ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span></div>
-      <div class="client-logo-set" aria-hidden="true"><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:0ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:85ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:170ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:255ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:340ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:425ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:510ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:595ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:680ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo" style="--badge-delay:765ms"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span></div>
-    </div>
+<article class="box case"><div class="tag">04 / Klaritics · Product management</div><h3>Funnels</h3><p>Building a flexible funnel analysis experience that helps product and growth teams understand conversion, identify drop-offs and compare user journeys.</p><ul><li>Multi-step event sequences, filters and breakdowns</li><li>Conversion, drop-off and time-to-convert metrics</li><li>Product requirements, edge cases and engineering collaboration</li></ul><div class="case-gallery"><div class="image-slot"><img alt="Klaritics funnel analytics builder and conversion results" decoding="async" loading="lazy" src="klaritics-funnels.png"/></div></div><div class="bottom">Reached production · Funnel analysis</div></article><article class="box case customer-growth-case"><div class="customer-growth-copy"><div class="tag">05 / Apxor · Customer growth</div><h3>Customer Reactivation &amp; Expansion</h3><p>Re-engaging dormant accounts by understanding adoption barriers, revisiting business goals and identifying relevant use cases.</p><ul><li>Stakeholder outreach and discovery</li><li>Product walkthroughs and use-case mapping</li><li>Renewal and expansion support</li></ul><div class="bottom">3 accounts reactivated · ₹2 Cr+ at-risk revenue helped protect</div></div><div class="case-gallery"><div class="client-brand-panel" aria-label="Apxor client brands">
+  <div class="client-logo-grid">
+    <span class="client-logo-badge" style="--badge-delay:0ms" role="img" aria-label="Apxor client brand 1"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:105ms" role="img" aria-label="Apxor client brand 2"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:210ms" role="img" aria-label="Apxor client brand 3"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:315ms" role="img" aria-label="Apxor client brand 4"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:420ms" role="img" aria-label="Apxor client brand 5"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:525ms" role="img" aria-label="Apxor client brand 6"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:630ms" role="img" aria-label="Apxor client brand 7"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:735ms" role="img" aria-label="Apxor client brand 8"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:840ms" role="img" aria-label="Apxor client brand 9"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
+<span class="client-logo-badge" style="--badge-delay:945ms" role="img" aria-label="Apxor client brand 10"><canvas class="client-logo-canvas" width="144" height="144" aria-hidden="true"></canvas></span>
   </div>
 </div></div></article>
 </div></div></section>
@@ -508,70 +458,80 @@
 
 
 
+
+
 <script>
 (() => {
-  const panel = document.querySelector('#work .client-brand-panel');
-  if (!panel) return;
+  const card = document.querySelector('#work .customer-growth-case');
+  if (!card) return;
 
-  const logoImage = new Image();
-  logoImage.onload = () => {
-    const crops = [[50,20,110,110],[254,20,122,110],[446,20,160,108],[679,20,112,110],[890,20,110,110],[25,190,160,70],[260,170,110,110],[470,170,110,110],[675,205,120,40],[900,180,100,90]];
-    panel.querySelectorAll('.client-logo-set').forEach(set => {
-      set.querySelectorAll('.client-logo-canvas').forEach((canvas, index) => {
-        const crop = crops[index];
-        if (!crop) return;
-        const [sx, sy, sw, sh] = crop;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+  const source = new Image();
+  source.onload = () => {
+    const crops = [
+      [52,22,105,105],   // ICICI Bank
+      [255,22,119,105],  // GCash
+      [451,22,150,105],  // Tanishq
+      [682,22,105,105],  // Porter
+      [892,22,105,105],  // Card brand
+      [28,192,154,66],   // IIFL
+      [262,172,105,105], // Dream11
+      [472,172,105,105], // Entertainment brand
+      [678,209,114,31],  // Vedantu
+      [906,188,85,73]    // Growth brand
+    ];
 
-        const size = 144;
-        const center = size / 2;
-        ctx.clearRect(0, 0, size, size);
+    card.querySelectorAll('.client-logo-canvas').forEach((canvas,index) => {
+      const crop = crops[index];
+      if (!crop) return;
+      const [sx,sy,sw,sh] = crop;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(center, center, 71, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-        ctx.clip();
+      const size = 144;
+      const center = size / 2;
+      ctx.clearRect(0,0,size,size);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(center,center,71,0,Math.PI*2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.clip();
 
-        // Fit the complete source logo inside the circle without cropping it.
-        const maxLogoSize = 112;
-        const scale = Math.min(maxLogoSize / sw, maxLogoSize / sh);
-        const drawWidth = sw * scale;
-        const drawHeight = sh * scale;
-        const dx = center - drawWidth / 2;
-        const dy = center - drawHeight / 2;
-        ctx.drawImage(logoImage, sx, sy, sw, sh, dx, dy, drawWidth, drawHeight);
-        ctx.restore();
+      // Fit each full logo proportionally within the white circle.
+      const maxLogo = 106;
+      const scale = Math.min(maxLogo/sw,maxLogo/sh);
+      const drawW = sw*scale;
+      const drawH = sh*scale;
+      ctx.drawImage(source,sx,sy,sw,sh,center-drawW/2,center-drawH/2,drawW,drawH);
+      ctx.restore();
 
-        ctx.beginPath();
-        ctx.arc(center, center, 71, 0, Math.PI * 2);
-        ctx.strokeStyle = '#e8e2ef';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      });
+      ctx.beginPath();
+      ctx.arc(center,center,71,0,Math.PI*2);
+      ctx.strokeStyle = '#e8e2ef';
+      ctx.lineWidth = 2;
+      ctx.stroke();
     });
   };
-  logoImage.onerror = () => {
-    panel.classList.add('logo-source-error');
+  source.onerror = () => {
+    card.classList.add('client-logos-unavailable');
   };
-  logoImage.src = 'apxor-customer-logos.png';
+  source.src = 'apxor-customer-logos.png';
 
-  const activate = () => panel.classList.add('is-visible');
+  const reveal = () => card.classList.add('is-visible');
   if (!('IntersectionObserver' in window)) {
-    activate();
+    reveal();
     return;
   }
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
+    for (const entry of entries) {
       if (entry.isIntersecting) {
-        activate();
+        reveal();
         observer.disconnect();
+        break;
       }
-    });
-  }, { threshold: 0.2 });
-  observer.observe(panel);
+    }
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  observer.observe(card);
 })();
 </script>
 
