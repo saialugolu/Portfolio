@@ -254,7 +254,8 @@
   .nav{padding:0 12px!important;gap:9px}
 
 
-/* Apxor client logo carousel: PhonePe-inspired motion, fully clipped to panel */
+
+/* Apxor client logo carousel: accurate circular crops, PhonePe-inspired motion */
 #work .customer-growth-case .case-gallery{
   display:block;
   width:100%;
@@ -273,7 +274,7 @@
   background:#372064;
   padding:20px 14px 18px;
   color:#fff;
-  border:1px solid rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.10);
   box-shadow:0 12px 30px rgba(16,8,35,.22);
   text-align:center;
   contain:paint;
@@ -295,9 +296,11 @@
 }
 #work .customer-growth-case .client-logo-window{
   display:block;
+  box-sizing:border-box;
   width:100%;
   max-width:100%;
   overflow:hidden;
+  clip-path:inset(0 round 10px);
   margin:14px auto 0;
   padding:8px 0;
   position:relative;
@@ -306,6 +309,7 @@
 #work .customer-growth-case .client-logo-track{
   display:flex;
   width:max-content;
+  max-width:none;
   align-items:center;
   transform:translate3d(0,0,0);
   will-change:transform;
@@ -319,9 +323,10 @@
 }
 #work .customer-growth-case .client-logo-badge{
   display:block;
-  flex:0 0 64px;
-  width:64px;
-  height:64px;
+  flex:0 0 76px;
+  width:76px;
+  height:76px;
+  min-width:76px;
   box-sizing:border-box;
   overflow:hidden;
   border-radius:50%;
@@ -336,7 +341,7 @@
   transform:translateY(18px) scale(.88);
 }
 #work .customer-growth-case .client-brand-panel.is-visible .client-logo-track{
-  animation:apxorLogoMarquee 27s linear infinite;
+  animation:apxorLogoMarquee 30s linear infinite;
 }
 #work .customer-growth-case .client-brand-panel.is-visible .client-logo-badge{
   animation:
@@ -403,8 +408,8 @@
   <div class="client-brand-heading"><h4>Client brands</h4><p>Selected client logos from my Apxor experience.</p></div>
   <div class="client-logo-window" aria-label="Animated selection of Apxor client brands">
     <div class="client-logo-track">
-      <div class="client-logo-set"><span class="client-logo-badge" role="img" aria-label="Apxor client logo 1" style="--bg-size:435.14px 124.32px;--bg-pos:-11.31px 1.13px;--badge-delay:0ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 2" style="--bg-size:403.20px 115.20px;--bg-pos:-88.77px 3.39px;--badge-delay:85ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 3" style="--bg-size:323.08px 92.31px;--bg-pos:-129.85px 10.77px;--badge-delay:170ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 4" style="--bg-size:435.14px 124.32px;--bg-pos:-272.39px 1.13px;--badge-delay:255ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 5" style="--bg-size:435.14px 124.32px;--bg-pos:-359.41px 1.13px;--badge-delay:340ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 6" style="--bg-size:315.00px 90.00px;--bg-pos:0.50px -35.50px;--badge-delay:425ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 7" style="--bg-size:435.14px 124.32px;--bg-pos:-98.33px -61.04px;--badge-delay:510ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 8" style="--bg-size:435.14px 124.32px;--bg-pos:-185.36px -61.04px;--badge-delay:595ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 9" style="--bg-size:420.00px 120.00px;--bg-pos:-262.00px -57.80px;--badge-delay:680ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 10" style="--bg-size:553.85px 158.24px;--bg-pos:-468.31px -86.42px;--badge-delay:765ms"></span></div>
-      <div class="client-logo-set" aria-hidden="true"><span class="client-logo-badge" role="img" aria-label="Apxor client logo 1" style="--bg-size:435.14px 124.32px;--bg-pos:-11.31px 1.13px;--badge-delay:0ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 2" style="--bg-size:403.20px 115.20px;--bg-pos:-88.77px 3.39px;--badge-delay:85ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 3" style="--bg-size:323.08px 92.31px;--bg-pos:-129.85px 10.77px;--badge-delay:170ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 4" style="--bg-size:435.14px 124.32px;--bg-pos:-272.39px 1.13px;--badge-delay:255ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 5" style="--bg-size:435.14px 124.32px;--bg-pos:-359.41px 1.13px;--badge-delay:340ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 6" style="--bg-size:315.00px 90.00px;--bg-pos:0.50px -35.50px;--badge-delay:425ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 7" style="--bg-size:435.14px 124.32px;--bg-pos:-98.33px -61.04px;--badge-delay:510ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 8" style="--bg-size:435.14px 124.32px;--bg-pos:-185.36px -61.04px;--badge-delay:595ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 9" style="--bg-size:420.00px 120.00px;--bg-pos:-262.00px -57.80px;--badge-delay:680ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 10" style="--bg-size:553.85px 158.24px;--bg-pos:-468.31px -86.42px;--badge-delay:765ms"></span></div>
+      <div class="client-logo-set"><span class="client-logo-badge" role="img" aria-label="Apxor client logo 1" style="--bg-size:643.55px 183.87px;--bg-pos:-26.05px -7.66px;--badge-delay:0ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 2" style="--bg-size:643.55px 183.87px;--bg-pos:-154.76px -7.66px;--badge-delay:85ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 3" style="--bg-size:643.55px 183.87px;--bg-pos:-284.39px -7.97px;--badge-delay:170ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 4" style="--bg-size:643.55px 183.87px;--bg-pos:-412.18px -7.66px;--badge-delay:255ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 5" style="--bg-size:643.55px 183.87px;--bg-pos:-540.89px -7.66px;--badge-delay:340ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 6" style="--bg-size:643.55px 183.87px;--bg-pos:-25.74px -99.60px;--badge-delay:425ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 7" style="--bg-size:643.55px 183.87px;--bg-pos:-154.76px -99.60px;--badge-delay:510ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 8" style="--bg-size:643.55px 183.87px;--bg-pos:-283.47px -99.60px;--badge-delay:595ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 9" style="--bg-size:643.55px 183.87px;--bg-pos:-412.48px -99.60px;--badge-delay:680ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 10" style="--bg-size:643.55px 183.87px;--bg-pos:-543.34px -99.60px;--badge-delay:765ms"></span></div>
+      <div class="client-logo-set" aria-hidden="true"><span class="client-logo-badge" role="img" aria-label="Apxor client logo 1" style="--bg-size:643.55px 183.87px;--bg-pos:-26.05px -7.66px;--badge-delay:0ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 2" style="--bg-size:643.55px 183.87px;--bg-pos:-154.76px -7.66px;--badge-delay:85ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 3" style="--bg-size:643.55px 183.87px;--bg-pos:-284.39px -7.97px;--badge-delay:170ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 4" style="--bg-size:643.55px 183.87px;--bg-pos:-412.18px -7.66px;--badge-delay:255ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 5" style="--bg-size:643.55px 183.87px;--bg-pos:-540.89px -7.66px;--badge-delay:340ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 6" style="--bg-size:643.55px 183.87px;--bg-pos:-25.74px -99.60px;--badge-delay:425ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 7" style="--bg-size:643.55px 183.87px;--bg-pos:-154.76px -99.60px;--badge-delay:510ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 8" style="--bg-size:643.55px 183.87px;--bg-pos:-283.47px -99.60px;--badge-delay:595ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 9" style="--bg-size:643.55px 183.87px;--bg-pos:-412.48px -99.60px;--badge-delay:680ms"></span><span class="client-logo-badge" role="img" aria-label="Apxor client logo 10" style="--bg-size:643.55px 183.87px;--bg-pos:-543.34px -99.60px;--badge-delay:765ms"></span></div>
     </div>
   </div>
 </div></div></article>
