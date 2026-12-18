@@ -508,7 +508,9 @@
       ctx.clip();
 
       // Keep the complete logo compact and centred inside each badge.
-      const maxLogo = 128;
+      // Grid positions selected for a 10% larger mark: 1,1 · 1,2 · 1,4 · 1,5 · 2,2 · 2,3.
+      const largerLogoIndexes = new Set([0,1,3,4,6,7]);
+      const maxLogo = 128 * (largerLogoIndexes.has(index) ? 1.10 : 1);
       const scale = Math.min(maxLogo/sw,maxLogo/sh);
       const drawW = sw*scale;
       const drawH = sh*scale;
