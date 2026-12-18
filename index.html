@@ -287,17 +287,15 @@
   font-size:11px;
   line-height:1.5;
 }
-#work .customer-growth-case .client-brand-panel > img{
+#work .customer-growth-case .client-brand-panel > .client-brand-canvas{
   display:block;
   width:100%;
-  max-width:100%;
   height:auto;
+  aspect-ratio:55 / 18;
   max-height:none!important;
-  margin:6px auto 0;
-  object-fit:contain;
-  object-position:center;
-  background:transparent!important;
-  border-radius:0!important;
+  margin:8px auto 0;
+  border:0;
+  background:transparent;
 }
 @media(max-width:780px){
   #work .customer-growth-case .case-gallery{display:none!important}
@@ -329,7 +327,7 @@
 <article class="box case"><div class="tag">01 / Apxor · Product execution</div><h3>Fab Nudging</h3><p>Building a configurable in-app engagement layer that gives customers more control over contextual user experiences.</p><ul><li>Functional requirements and interaction logic</li><li>Visibility rules, actions and edge cases</li><li>Engineering collaboration and QA validation</li></ul><div class="case-gallery"><div class="image-slot"><img alt="Fab Nudging product dashboard" decoding="async" loading="lazy" src="fab-nudging.png"/></div></div><div class="bottom">Reached production · Product screenshots</div></article>
 <article class="box case"><div class="tag">02 / Klaritics · Product discovery</div><h3>Behavioural Cohorts</h3><p>Designing flexible user segmentation through event conditions, properties, logical operators and timeframes.</p><ul><li>AND / OR / AND_THEN cohort logic</li><li>Dynamic, static and CSV cohorts</li><li>Requirements and production collaboration</li></ul><div class="case-gallery"><div class="image-slot"><img alt="Klaritics behavioural cohort builder" decoding="async" loading="lazy" src="behavioural-cohorts.png"/></div></div><div class="bottom">Reached production · Product screenshots</div></article>
 <article class="box case"><div class="tag">03 / Deepta AI · Product operations</div><h3>AMS - Education Application Platform</h3><p>Operationalising university-specific application workflows across partners, counsellors and students.</p><ul><li>Dynamic form and fee workflow configuration</li><li>SQL analysis across two databases</li><li>Partner enablement and operational coordination</li></ul><div class="case-gallery"><div class="image-slot"><img alt="AMS student application form and dashboard" decoding="async" loading="lazy" src="ams-application-form.png"/></div></div><div class="bottom">4 universities · 50,000+ application forms</div></article>
-<article class="box case"><div class="tag">04 / Klaritics · Product management</div><h3>Funnels</h3><p>Building a flexible funnel analysis experience that helps product and growth teams understand conversion, identify drop-offs and compare user journeys.</p><ul><li>Multi-step event sequences, filters and breakdowns</li><li>Conversion, drop-off and time-to-convert metrics</li><li>Product requirements, edge cases and engineering collaboration</li></ul><div class="case-gallery"><div class="image-slot"><img alt="Klaritics funnel analytics builder and conversion results" decoding="async" loading="lazy" src="klaritics-funnels.png"/></div></div><div class="bottom">Reached production · Funnel analysis</div></article><article class="box case customer-growth-case"><div class="customer-growth-copy"><div class="tag">05 / Apxor · Customer growth</div><h3>Customer Reactivation &amp; Expansion</h3><p>Re-engaging dormant accounts by understanding adoption barriers, revisiting business goals and identifying relevant use cases.</p><ul><li>Stakeholder outreach and discovery</li><li>Product walkthroughs and use-case mapping</li><li>Renewal and expansion support</li></ul><div class="bottom">3 accounts reactivated · ₹2 Cr+ at-risk revenue helped protect</div></div><div class="case-gallery"><div class="client-brand-panel"><div class="client-brand-heading"><h4>Client brands</h4><p>Selected client logos from my Apxor experience.</p></div><img alt="Selected Apxor client logos displayed as circular brand marks" decoding="async" loading="lazy" src="apxor-client-logos-circles.svg"/></div></div></article>
+<article class="box case"><div class="tag">04 / Klaritics · Product management</div><h3>Funnels</h3><p>Building a flexible funnel analysis experience that helps product and growth teams understand conversion, identify drop-offs and compare user journeys.</p><ul><li>Multi-step event sequences, filters and breakdowns</li><li>Conversion, drop-off and time-to-convert metrics</li><li>Product requirements, edge cases and engineering collaboration</li></ul><div class="case-gallery"><div class="image-slot"><img alt="Klaritics funnel analytics builder and conversion results" decoding="async" loading="lazy" src="klaritics-funnels.png"/></div></div><div class="bottom">Reached production · Funnel analysis</div></article><article class="box case customer-growth-case"><div class="customer-growth-copy"><div class="tag">05 / Apxor · Customer growth</div><h3>Customer Reactivation &amp; Expansion</h3><p>Re-engaging dormant accounts by understanding adoption barriers, revisiting business goals and identifying relevant use cases.</p><ul><li>Stakeholder outreach and discovery</li><li>Product walkthroughs and use-case mapping</li><li>Renewal and expansion support</li></ul><div class="bottom">3 accounts reactivated · ₹2 Cr+ at-risk revenue helped protect</div></div><div class="case-gallery"><div class="client-brand-panel"><div class="client-brand-heading"><h4>Client brands</h4><p>Selected client logos from my Apxor experience.</p></div><canvas class="client-brand-canvas" width="550" height="180" role="img" aria-label="Ten Apxor client logos displayed as circular brand marks in two rows."></canvas></div></div></article>
 </div></div></section>
 <section class="section" id="experience"><div class="wrap"><div class="head"><div><div class="eyebrow">Experience</div><h2>Where I've<br/>made contributions.</h2></div><p>A progression through customer-facing, operational and product-focused responsibilities.</p></div>
 <div class="experience"><div><div class="tag">APXOR</div><h3>Growth Product Manager</h3><div class="muted">Jun 2026 - Present</div></div><div><p>Working across product execution and customer growth, connecting customer problems with product opportunities and business outcomes.</p><ul><li>Identify product problems and define feature requirements, user journeys and interaction logic.</li><li>Coordinate with engineering and QA through validation and release.</li><li>Support customer reactivation, renewals, adoption and expansion opportunities.</li></ul></div></div>
@@ -415,4 +413,51 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 })();
 </script>
+<script>
+(() => {
+  const canvas = document.querySelector('.client-brand-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const source = new Image();
+  source.onload = () => {
+    const crops = [
+      [49,19,111,111], [252,19,125,111], [448,23,156,104],
+      [679,19,111,111], [889,19,111,111],
+      [25,192,160,66], [259,169,111,111], [469,169,111,111],
+      [675,206,120,37], [903,185,91,79]
+    ];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    crops.forEach(([sx, sy, sw, sh], i) => {
+      const col = i % 5;
+      const row = Math.floor(i / 5);
+      const cx = 55 + col * 110;
+      const cy = row === 0 ? 48 : 132;
+      const radius = 35;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(229,220,249,.95)';
+      ctx.stroke();
+      ctx.clip();
+      const scale = Math.min(56 / sw, 54 / sh);
+      const dw = sw * scale, dh = sh * scale;
+      ctx.drawImage(source, sx, sy, sw, sh, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.restore();
+    });
+  };
+  source.onerror = () => {
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '13px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Client logos are temporarily unavailable', canvas.width / 2, canvas.height / 2);
+  };
+  source.src = 'apxor-customer-logos.png';
+})();
+</script>
+
 </body></html>
