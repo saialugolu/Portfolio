@@ -470,9 +470,10 @@
   if (!card) return;
 
   let logosReady = false;
+  let gcashReady = false;
   let cardVisible = false;
   const revealWhenReady = () => {
-    if (logosReady && cardVisible) card.classList.add('client-logos-ready');
+    if (logosReady && gcashReady && cardVisible) card.classList.add('client-logos-ready');
   };
 
   const source = new Image();
@@ -491,6 +492,8 @@
     ];
 
     card.querySelectorAll('.client-logo-canvas').forEach((canvas,index) => {
+      // Row 1, column 2 now uses the supplied standalone GCash artwork.
+      if (index === 1) return;
       const crop = crops[index];
       if (!crop) return;
       const [sx,sy,sw,sh] = crop;
@@ -531,6 +534,45 @@
     card.classList.add('client-logos-load-error');
   };
   source.src = 'apxor-customer-logos.png';
+
+  // Use the supplied GCash image in the second position, clipped to the white circle.
+  const gcashSource = new Image();
+  gcashSource.onload = () => {
+    const canvas = card.querySelectorAll('.client-logo-canvas')[1];
+    const ctx = canvas && canvas.getContext('2d');
+    if (ctx) {
+      const size = 144;
+      ctx.clearRect(0,0,size,size);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(size/2,size/2,71,0,Math.PI*2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.clip();
+
+      // Centre-crop the landscape source to a square so the full GCash mark
+      // remains prominent inside the circular badge.
+      const cropSize = 281;
+      const cropX = (gcashSource.naturalWidth - cropSize) / 2;
+      const cropY = (gcashSource.naturalHeight - cropSize) / 2;
+      ctx.drawImage(gcashSource,cropX,cropY,cropSize,cropSize,0,0,size,size);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(size/2,size/2,71,0,Math.PI*2);
+      ctx.strokeStyle = '#e8e2ef';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    gcashReady = true;
+    revealWhenReady();
+  };
+  gcashSource.onerror = () => {
+    gcashReady = true;
+    card.classList.add('gcash-logo-load-error');
+    revealWhenReady();
+  };
+  gcashSource.src = 'gcash-logo.webp';
 
   const reveal = () => {
     cardVisible = true;
