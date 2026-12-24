@@ -366,12 +366,43 @@
   .contact-actions .contact-arrow{right:14px}
 }
 
+
+/* Header mark: circular version of the supplied portfolio illustration */
+.nav > .logo{
+  display:flex!important;
+  align-items:center;
+  justify-content:flex-start;
+  line-height:0;
+  width:48px!important;
+  height:48px;
+  flex:0 0 48px;
+  overflow:visible;
+}
+.nav > .logo img{
+  display:block!important;
+  width:48px!important;
+  height:48px!important;
+  max-width:none!important;
+  max-height:none!important;
+  aspect-ratio:1;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  border:2px solid #fff;
+  background:#fff;
+  padding:0;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16);
+}
+@media(max-width:780px){
+  .nav > .logo{width:42px!important;height:42px;flex:0 0 42px}
+  .nav > .logo img{width:42px!important;height:42px!important}
+}
 </style></head><body>
 <header class="nav">
 <button aria-controls="mobile-navigation" aria-expanded="false" aria-label="Open navigation menu" class="mobile-menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
-<a aria-label="Sai Alugolu home" class="logo" href="#">Sai Alugolu</a>
+<a aria-label="Sai Alugolu home" class="logo" href="#"><img src="/sai-illustration-favicon-20261223.png" alt="Sai Alugolu"/></a>
 <nav aria-label="Main navigation" class="desktop-nav">
 <a href="#journey">Journey</a><a href="#impact">Impact</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Capabilities</a>
 </nav>
